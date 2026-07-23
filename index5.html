@@ -23,9 +23,20 @@
         .contact-card { background-color: white; border-radius: 10px; padding: 30px; margin-bottom: 20px; border-top: 3px solid #007bff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
         .contact-card h3 { color: #007bff; margin-bottom: 20px; font-size: 1.3rem; border-bottom: 1px solid #eee; padding-bottom: 10px; }
         .contact-info { list-style: none; font-size: 1.05rem; color: #444; }
-        .contact-info li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .contact-info strong { color: #333; width: 120px; }
+        .contact-info li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; }
+        .contact-info strong { color: #333; width: 120px; flex-shrink: 0; }
+        .team-list { list-style: none; padding-left: 0; }
+        .team-list li { margin-bottom: 5px; }
         footer { background-color: #333; color: white; text-align: center; padding: 18px 0; margin-top: 40px; }
+
+        /* รองรับจอมือถือ */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; text-align: center; }
+            .nav-menu { flex-direction: column; }
+            .nav-menu li a { text-align: center; }
+            .contact-info li { flex-direction: column; gap: 5px; }
+            .contact-info strong { width: 100%; }
+        }
     </style>
 </head>
 <body>
@@ -41,11 +52,11 @@
     <nav>
         <div class="container">
             <ul class="nav-menu">
-               <li><a href="index.html">หน้าแรก (Home)</a></li>
-                <li><a href="index2.html" class="active">ความรู้เกี่ยวกับการออกกำลังกาย</a></li>
+                <li><a href="index1.html">หน้าแรก (Home)</a></li>
+                <li><a href="index2.html">ความรู้เกี่ยวกับการออกกำลังกาย</a></li>
                 <li><a href="index3.html">โปรแกรมการออกกำลังกาย</a></li>
                 <li><a href="index4.html">โภชนาการเพื่อสุขภาพ</a></li>
-                <li><a href="index5.html">ติดต่อผู้จัดทำ</a></li>
+                <li><a href="index5.html" class="active">ติดต่อผู้จัดทำ</a></li>
             </ul>
         </div>
     </nav>
@@ -55,7 +66,14 @@
             <div class="contact-card">
                 <h3>ข้อมูลผู้จัดทำ</h3>
                 <ul class="contact-info">
-                    <li><strong>ชื่อ-นามสกุล:</strong> นายรัฐศาสตร์ คอกสี</li>
+                    <li>
+                        <strong>ผู้จัดทำ:</strong>
+                        <ol class="team-list" style="padding-left: 20px;">
+                            <li>นายรัฐศาสตร์ คอกสี</li>
+                            <li>นายปัณณทัต สุขเกษม</li>
+                            <li>นายนภัสกร ยอดวัน</li>
+                        </ol>
+                    </li>
                     <li><strong>เบอร์โทรศัพท์:</strong> 094-771-9909</li>
                     <li><strong>อีเมล:</strong> rattasaatkoksri@gmail.com</li>
                 </ul>
@@ -64,7 +82,7 @@
     </div>
     <footer>
         <div class="container">
-            <p>&copy; 2026 เว็บไซต์ออกกำลังกายเพื่อสุขภาพ | จัดทำโดย นายรัฐศาสตร์ คอกสี</p>
+            <p>&copy; 2026 เว็บไซต์ออกกำลังกายเพื่อสุขภาพ | จัดทำโดย คณะผู้จัดทำ</p>
         </div>
     </footer>
 </body>
